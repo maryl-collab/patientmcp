@@ -1,0 +1,1021 @@
+openapi: 3.0.3
+info:
+  title: Patient_API
+  version: 1.0.0
+servers:
+- url: https://{gateway}/patient_api/1.0.0
+  variables:
+    gateway:
+      default: localhost:8243
+security:
+- bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /updateBasicData:
+    post:
+      operationId: actualizarDatosBasicos
+      summary: actualizarDatosBasicos
+      description: Utilice un PatchFhir para realizar la actualización del basic data
+      parameters:
+      - name: petitionId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: aplicationCod
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: terminalId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: user
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: dateRequest
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: businessFunction
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resourceType:
+                  type: string
+                  description: tipo del recurso FHIR.
+                  example: Bundle
+                type:
+                  type: string
+                  description: tipo del bundle.
+                  example: transaction
+                entry:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fullURL:
+                        type: string
+                        description: URL hacia el id paciente.
+                        example: patient/123456
+                      resource:
+                        type: object
+                        properties:
+                          resourceType:
+                            type: string
+                            description: Paremeters
+                          parameter:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                  example: operation
+                                part:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      name:
+                                        type: string
+                                        example: operation
+                                      part:
+                                        type: array
+                                        items:
+                                          type: object
+                                          properties:
+                                            name:
+                                              type: string
+                                              example: value
+                                            valueCode:
+                                              type: string
+                                              example: replace
+                                            valueString:
+                                              type: string
+                                              example: maritalStatus
+                                            valueCodeableConcept:
+                                              type: array
+                                              items:
+                                                type: object
+                                                additionalProperties: true
+                      request:
+                        type: object
+                        properties:
+                          method:
+                            type: string
+                            example: PATCH
+                          url:
+                            type: string
+                            description: url al recurso a actualizar.
+                            example: Patient?identifier=BH|123456
+                        description: datos para la ejecución del request.
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /updateContactInformation:
+    post:
+      operationId: actualizarDatosContacto
+      summary: actualizarDatosContacto
+      description: Capacidad para actualizar los datos de contacto de un paciente.
+      parameters:
+      - name: petitionId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: applicationID
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: terminalId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: user
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: dateRequest
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: businessFunction
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resourceType:
+                  type: string
+                  description: tipo del recurso FHIR.
+                  example: Bundle
+                type:
+                  type: string
+                  description: tipo del bundle.
+                  example: transaction
+                entry:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fullURL:
+                        type: string
+                        description: URL hacia el id paciente.
+                        example: patient/123456
+                      resource:
+                        type: object
+                        properties:
+                          resourceType:
+                            type: string
+                            description: Paremeters
+                          parameter:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                  example: operation
+                                part:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      name:
+                                        type: string
+                                        description: nombre del parametro en este caso type
+                                        example: value
+                                      valueCode:
+                                        type: string
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        example: replace
+                                      valueString:
+                                        type: string
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        example: patient
+                                      valueContactPoint:
+                                        type: array
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        items:
+                                          type: object
+                                          properties:
+                                            code:
+                                              maxLength: 15
+                                              type: string
+                                              description: Codigo de identificador de la dirección
+                                              example: '55496466'
+                                            system:
+                                              maxLength: 500
+                                              type: string
+                                              description: 'Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña ''Telecom'' '
+                                              example: TELEFONO_CONTACTO_PRINCIPAL
+                                            value:
+                                              maxLength: 15
+                                              type: string
+                                              description: Numero del telefono
+                                              example: '3115555555'
+                                            use:
+                                              maxLength: 500
+                                              type: string
+                                              description: 'Tipo del dirección, ver parametrica BH  TipoDireccion '
+                                              example: Residencia
+                                            text:
+                                              maxLength: 255
+                                              type: string
+                                              example: 'Calle 100 # 11b - 67'
+                                            city:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 9
+                                                  type: string
+                                                  example: '001'
+                                                name:
+                                                  maxLength: 254
+                                                  type: string
+                                                  description: Nombre de la ciudad donde pertenece la dirección
+                                                  example: Bogota
+                                            state:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 9
+                                                  type: string
+                                                  description: Código del estado donde pertenece la dirección, en Colombia, representa los departamentos
+                                                  example: '11'
+                                                name:
+                                                  maxLength: 100
+                                                  type: string
+                                                  description: Nombre del estado donde pertenece la dirección, en Colombia, representa los departamentos
+                                                  example: Bogotá
+                                            country:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 10
+                                                  type: string
+                                                  description: Código del país donde pertenece la dirección
+                                                  example: '170'
+                                                name:
+                                                  maxLength: 50
+                                                  type: string
+                                                  description: Nombre del país de la dirección
+                                                  example: Colombia
+                      request:
+                        type: object
+                        properties:
+                          method:
+                            type: string
+                            example: PATCH
+                          url:
+                            type: string
+                            example: Patient/123456
+                        description: datos para la ejecución del request.
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /consultAlerts:
+    post:
+      operationId: consultarAlertasPacientes
+      summary: consultarAlertasPacientes
+      description: Capacidad donde se consultan las marcas que tiene un paciente a nivel de persona, contrato o medicas
+      parameters:
+      - name: idPeticion
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: codAplicacion
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: idTerminal
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: usuario
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: fechaPeticion
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: funcionNegocio
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                identifier:
+                  type: array
+                  description: Identifica los tipos y números de identificación
+                  example:
+                  - type: TIPO_IDENTIFICACION
+                    value: CC
+                  - type: NUMERO_IDENTIFICACION
+                    value: '123456'
+                  items:
+                    required:
+                    - type
+                    - value
+                    type: object
+                    properties:
+                      type:
+                        maxLength: 200
+                        type: string
+                        description: Elemento que define el valor
+                      value:
+                        maxLength: 60
+                        type: string
+                        description: El valor del identificador
+                    description: Objeto identificador de una entidad
+                coverage:
+                  type: object
+                  properties:
+                    insurancePlan:
+                      type: object
+                      properties:
+                        type:
+                          maxLength: 200
+                          type: string
+                          description: Elemento que define el valor
+                          example: CODIGO_PRODUCTO
+                        value:
+                          maxLength: 60
+                          type: string
+                          description: El valor del identificador
+                          example: '30'
+                      description: "Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). \n Para los valores estan dados por la parametrica 'Producto'"
+                    contract:
+                      type: array
+                      description: Codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.
+                      example:
+                      - type: PLAN
+                        value: '10'
+                      - type: CONTRATO
+                        value: '123'
+                      - type: FAMILIA
+                        value: '1'
+                      items:
+                        required:
+                        - type
+                        - value
+                        type: object
+                        properties:
+                          type:
+                            maxLength: 200
+                            type: string
+                            description: Elemento que define el valor
+                          value:
+                            maxLength: 60
+                            type: string
+                            description: El valor del identificador
+                        description: Objeto identificador de una entidad
+                  description: Objeto que contiene los datos del contrato.
+                alerType:
+                  type: string
+                  description: Aplica cuando se quiere consultar para consulta de alerta especifica
+                  enum:
+                  - T
+                  - P
+                  - C
+                  - M
+                date:
+                  type: string
+                  description: fecha de consulta sobre las marcas medicas
+                  format: date
+                  example: '2022-04-18'
+                validMedicalBrands:
+                  type: string
+                  description: Filtar por MARCAS MEDICAS vigentes
+                  example: V ... vigentes
+                clinicalStatus:
+                  type: array
+                  description: "'Estados de la Marca Medica:\n            1 : CONFIRMADA\n            2 : POR CONFIRMAR\n            3 : DESCARTADO\n            4 : FINALIZADO\n            5 : REMISION\n            6 : TRASLADO'"
+                  example:
+                  - code: 1 ... CONFIRMADA
+                  - code: 5 ... REMISION
+                  items:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        description: Codigo del objeto
+                      value:
+                        type: string
+                        description: Nombre del objeto
+                      description:
+                        type: string
+                        description: Descripción del objeto
+                      name:
+                        type: string
+                        description: Nombre del objeto
+                    description: Objeto que contiene los objetos parametricas
+              required:
+              - alerType
+              - identifier
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /basicData:
+    get:
+      operationId: consultarDatosBasicos
+      summary: consultarDatosBasicos
+      description: "Tipos de consulta: \n 1: Búsqueda por identificación: Para este tipo de búsqueda se utiliza los parámetros identificationNumber (requerido para este tipo de consulta) e identificationType  \n 2: Búsqueda por nombre: Para este tipo de búsqueda se utiliza los parámetros firstName (requerido para este tipo de consulta), secondName , firstFamily (requerido para este tipo de consulta), secondFamily y birthDate"
+      parameters:
+      - name: idPeticion
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: codAplicacion
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: idTerminal
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: usuario
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: fechaPeticion
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: funcionNegocio
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      - name: tipoConsulta
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Codigo de consulta por la cual se va a realizar la busqueda
+      - name: identificationNumber
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Número de identificación de la persona a buscar
+      - name: identificationType
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Código del tipo de identificación de la persona a buscar, possibles valores ver parametrica TipoIdentificacion
+      - name: firstName
+        in: query
+        required: false
+        schema:
+          type: string
+        description: primer nombre de la persona a buscar
+      - name: secondName
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Segundo nombre de la persona a buscar
+      - name: firstFamily
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Primer apellido de la persona a buscar
+      - name: secondFamily
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Segundo apellido de la persona a buscar
+      - name: birthDate
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+        description: fecha de nacimiento de la persona a buscar formato YYYYMMDD
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /contactInformation:
+    get:
+      operationId: consultarDatosContacto
+      summary: consultarDatosContacto
+      description: Capacidad donde se puede consultar los datos de contacto como telefonos y direcciones de una persona
+      parameters:
+      - name: petitionId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: ApplicationCod
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: terminalId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: usuario
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: requestDate
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: businessFunction
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      - name: identificationNumber
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Número de identificación de la persona a buscar
+      - name: identificationType
+        in: query
+        required: false
+        schema:
+          type: string
+        description: Código del tipo de identificación de la persona a buscar, possibles valores ver parametrica TipoIdentificacion
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /CreateContactInformation:
+    post:
+      operationId: crearDatosContacto
+      summary: crearDatosContacto
+      description: Capacidad para actualizar los datos de contacto de un paciente.
+      parameters:
+      - name: petitionId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: applicationID
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: terminalId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: user
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: dateRequest
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: businessFunction
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resourceType:
+                  type: string
+                  description: tipo del recurso FHIR.
+                  example: Bundle
+                type:
+                  type: string
+                  description: tipo del bundle.
+                  example: transaction
+                entry:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fullURL:
+                        type: string
+                        description: URL hacia el id paciente.
+                        example: patient/123456
+                      resource:
+                        type: object
+                        properties:
+                          resourceType:
+                            type: string
+                            description: Paremeters
+                          parameter:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                  example: operation
+                                part:
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      name:
+                                        type: string
+                                        description: nombre del parametro en este caso type
+                                        example: value
+                                      valueCode:
+                                        type: string
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        example: replace
+                                      valueString:
+                                        type: string
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        example: patient
+                                      valueContactPoint:
+                                        type: array
+                                        description: describe el tipo de patchFHIR a ejecutar
+                                        items:
+                                          type: object
+                                          properties:
+                                            code:
+                                              maxLength: 15
+                                              type: string
+                                              description: Codigo de identificador de la dirección
+                                              example: '55496466'
+                                            system:
+                                              maxLength: 500
+                                              type: string
+                                              description: 'Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña ''Telecom'' '
+                                              example: TELEFONO_CONTACTO_PRINCIPAL
+                                            value:
+                                              maxLength: 15
+                                              type: string
+                                              description: Numero del telefono
+                                              example: '3115555555'
+                                            use:
+                                              maxLength: 500
+                                              type: string
+                                              description: 'Tipo del dirección, ver parametrica BH  TipoDireccion '
+                                              example: Residencia
+                                            text:
+                                              maxLength: 255
+                                              type: string
+                                              example: 'Calle 100 # 11b - 67'
+                                            city:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 9
+                                                  type: string
+                                                  example: '001'
+                                                name:
+                                                  maxLength: 254
+                                                  type: string
+                                                  description: Nombre de la ciudad donde pertenece la dirección
+                                                  example: Bogota
+                                            state:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 9
+                                                  type: string
+                                                  description: Código del estado donde pertenece la dirección, en Colombia, representa los departamentos
+                                                  example: '11'
+                                                name:
+                                                  maxLength: 100
+                                                  type: string
+                                                  description: Nombre del estado donde pertenece la dirección, en Colombia, representa los departamentos
+                                                  example: Bogotá
+                                            country:
+                                              type: object
+                                              properties:
+                                                code:
+                                                  maxLength: 10
+                                                  type: string
+                                                  description: Código del país donde pertenece la dirección
+                                                  example: '170'
+                                                name:
+                                                  maxLength: 50
+                                                  type: string
+                                                  description: Nombre del país de la dirección
+                                                  example: Colombia
+                      request:
+                        type: object
+                        properties:
+                          method:
+                            type: string
+                            example: PATCH
+                          url:
+                            type: string
+                            example: Patient/123456
+                        description: datos para la ejecución del request.
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /createBasicData:
+    post:
+      operationId: post_createBasicData
+      summary: post_createBasicData
+      description: Capacidad para crear basic data.
+      parameters:
+      - name: petitionId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: aplicationCod
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: terminalId
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: user
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: dateRequest
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: businessFunction
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                resourceType:
+                  type: string
+                  example: Patient
+                identifier:
+                  type: array
+                  description: "Identifica los tipos y números de identificación. \n Para las llaves se deben usar las parametricas de llaves 'Patient'. \n Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'"
+                  items:
+                    required:
+                    - type
+                    - value
+                    type: object
+                    properties:
+                      type:
+                        type: object
+                        properties:
+                          coding:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                system:
+                                  type: string
+                                  example: BH
+                                code:
+                                  type: string
+                                  example: CC
+                                display:
+                                  type: string
+                                  example: CÉDULA DE CIUDADANÍA
+                      system:
+                        type: string
+                        example: BH
+                      value:
+                        type: string
+                        example: '123456'
+                    description: Objeto identificador de una entidad
+                name:
+                  type: array
+                  description: Contiene los nombres de la persona
+                  items:
+                    required:
+                    - family
+                    - given
+                    type: object
+                    properties:
+                      text:
+                        type: string
+                        description: Nombre completo
+                        example: Maria Paula Perez Diaz
+                      family:
+                        type: string
+                        description: first surname
+                        example: Perez
+                      extension:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            url:
+                              type: string
+                              example: humanname-mothers-family
+                            valueString:
+                              type: string
+                              example: Diaz
+                      given:
+                        type: array
+                        example:
+                        - Maria
+                        - Paula
+                        items:
+                          type: string
+                gender:
+                  type: string
+                  description: gender of the patient  male | female | other | unknown
+                  example: female
+                birthDate:
+                  type: string
+                  description: birthDate of the patient; use YYYY-MM-DD
+                  format: date
+                  example: '2020-01-01'
+                maritalStatus:
+                  type: object
+                  description: Contiene el estado civil de la persona
+                  additionalProperties: true
+                telecom:
+                  type: array
+                  items:
+                    required:
+                    - system
+                    - value
+                    type: object
+                    properties:
+                      code:
+                        maxLength: 15
+                        type: string
+                        description: Codigo de identificador del telefono
+                        example: '55496466'
+                      system:
+                        maxLength: 500
+                        type: string
+                        description: 'Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña ''Telecom'' '
+                        example: TELEFONO_CONTACTO_PRINCIPAL
+                      value:
+                        maxLength: 15
+                        type: string
+                        description: Numero del telefono
+                        example: '3115555555'
+                      use:
+                        type: string
+                        description: 'Tipo del dirección, ver parametrica BH  TipoDireccion '
+                        example: Residencia
+                address:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      line:
+                        type: string
+                        description: Street name, number, direction & P.O. Box etc.
+                        example: Autopista Norte, 127-00 int 6 casa 2
+                      use:
+                        type: string
+                        description: use one of following   home | work | temp | old | billing
+                        example: home
+                      city:
+                        type: string
+                        description: city of the address. use a parametric value.
+                        example: '11001'
+                      country:
+                        type: string
+                        description: country can be ISO 3166 or other parametric value
+                        example: COL
+                extension:
+                  type: object
+                  description: The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements.
+                  additionalProperties: true
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}

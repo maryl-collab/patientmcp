@@ -1,0 +1,781 @@
+import ballerina/constraint;
+
+public type BirthPlace record {
+    Address_city city?;
+    Address_state state?;
+    Address_country country?;
+};
+
+# Objeto que contiene las direcciones
+public type Address record {
+    # Codigo de identificador de la dirección
+    @constraint:String {maxLength: 15}
+    string code?;
+    # Tipo del dirección, ver parametrica BH  TipoDireccion 
+    @constraint:String {maxLength: 500}
+    string use;
+    @constraint:String {maxLength: 255}
+    string text;
+    Address_city city;
+    Address_state state;
+    Address_country country?;
+};
+
+# The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements.
+public type CreatePersonBasicData_extension record {
+};
+
+public type HumanNameMothersFamily record {
+    string url?;
+    string valueString?;
+};
+
+public type UpdateResponseEntry_response record {
+    # estado general del request.
+    string status?;
+    # ubicación del recurso modificado.
+    string location?;
+    # versión del recurso modificado.
+    string etag?;
+    # mensaje de salida de la operacion.
+    UpdateResponseEntry_response_outcome outcome?;
+};
+
+# Objeto que contiene los datos basicos de una persona
+public type PersonBasicData record {
+    # Id interno del recurso.
+    string id?;
+    # Identifica los tipos y números de identificación. 
+    # Para las llaves se deben usar las parametricas de llaves 'Patient'. 
+    # Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'
+    FHIRIdentifier[] identifier?;
+    # Contiene los nombres de la persona
+    PersonBasicData_name name?;
+    # Contiene el género del usuario, los valores de dominio son F (para femenino), M (para masculino)
+    string gender?;
+    # fecha de nacimiento de la persona a buscar
+    string birthDate?;
+    # Edad de la persona en años
+    decimal age?;
+    # Contiene el estado civil de la persona
+    CreatePersonBasicData_maritalStatus maritalStatus?;
+    Extension[] extension?;
+};
+
+public type consultAlertsResponse_contractAlerts record {
+    # Objeto que contiene los datos del contrato.
+    consultAlertsResponse_coverage coverage?;
+    # Alertas por contrato del paciente
+    consultAlertsResponse_alert[] alert?;
+};
+
+public type FHIRIdentifier_type record {
+    IdentifierCoding[] coding?;
+};
+
+# A reference to a code defined by a terminology system.
+public type Coding record {
+    string id?;
+    # The identification of the code system that defines the meaning of the symbol in the code.
+    anydata system?;
+    # The version of the code system which was used when choosing this code. Note that a well-maintained code system does not need the version reported, because the meaning of codes is consistent across versions. However this cannot consistently be assured, and when the meaning is not guaranteed to be consistent, the version SHOULD be exchanged.
+    string version?;
+    # A symbol in syntax defined by the system. The symbol may be a predefined code or an expression in a syntax defined by the coding system (e.g. post-coordination).
+    anydata code?;
+    # A representation of the meaning of the code in the system, following the rules of the system.
+    string display?;
+};
+
+public type PartPathUpdateGender record {
+    string name?;
+    string valueString?;
+};
+
+# Objeto que contiene los objetos parametricas
+public type Codeable_2 record {
+    # Codigo del objeto
+    string code?;
+    # Nombre del objeto
+    string value = "null";
+    # Descripción del objeto
+    string description = "null";
+    # Nombre del objeto
+    string name = "null";
+};
+
+public type FHIRName record {
+    string text?;
+    string family?;
+    NameExtension[] extension?;
+    string[] given?;
+};
+
+public type EntryUpdateBasicData_resource record {
+    # Paremeters
+    string resourceType?;
+    ParameterUpdateBasicData[] 'parameter?;
+};
+
+# mensaje de salida de la operacion.
+public type UpdateResponseEntry_response_outcome record {
+    string resourceType?;
+    UpdateResponseIssue[] issue?;
+};
+
+# Blundle tipo patchFHIR para actualizar basicData.
+public type BundleUptdateBasicData record {
+    # tipo del recurso FHIR.
+    string resourceType?;
+    # tipo del bundle.
+    string 'type?;
+    EntryUpdateBasicData[] entry?;
+};
+
+# parametros para ejecutar la operación del bundle. ver recurso FHIR Parameter.
+#
+# + name - field description  
+# + part - field description
+
+#public type ParameterUpdateContactInformation record {
+#     string name?;
+#     record {*PartType; *PartPathContactInformation; *PartValueContactInformation;}[] part?;
+#};
+
+public type IdentifierCoding record {
+    string system?;
+    string code?;
+    string display?;
+};
+
+# entry para el bundle de createBasicData
+public type EntryCreateContactInformation record {
+    # URL hacia el id paciente.
+    string fullURL?;
+    EntryUpdateContactInformation_resource 'resource?;
+    # datos para la ejecución del request.
+    EntryUpdateContactInformation_request request?;
+};
+
+# Blundle tipo patchFHIR para actualizar contactInformation.
+public type BundleCreateContactInformation record {
+    # tipo del recurso FHIR.
+    string resourceType?;
+    # tipo del bundle.
+    string 'type?;
+    EntryCreateContactInformation[] entry?;
+};
+
+# datos para la ejecución del request.
+public type EntryUpdateBasicData_request record {
+    string method?;
+    # url al recurso a actualizar.
+    string url?;
+};
+
+public type PartPathUpdateName record {
+    string name?;
+    string valueString?;
+};
+
+# Objeto que contiene los datos del contrato.
+public type consultAlertsRequest_coverage record {
+    # Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). 
+    # Para los valores estan dados por la parametrica 'Producto'
+    consultAlertsRequest_coverage_insurancePlan insurancePlan?;
+    # Codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.
+    Identifier[] contract?;
+};
+
+public type UpdateResponseDetails record {
+    string system?;
+    # use los codigos de la lista http://hl7.org/fhir/R4/codesystem-operation-outcome.html
+    string code?;
+    string display?;
+};
+
+# Fhir codesystem used for describing current marital status.
+public type FHIRMaritalStatus record {
+    record {*FHIRCodingMaritalStatus; *FHIRCodeSystemMaritalStatus;}[] coding?;
+};
+
+public type PartTypeUpdateIdentifier record {
+    string name?;
+    string valueCode?;
+};
+
+public type PartValueUpdateEtnia record {
+    string name?;
+    Extension[] valueCodeableConcept?;
+};
+
+public type PartType record {
+    # nombre del parametro en este caso type
+    string name?;
+    # describe el tipo de patchFHIR a ejecutar
+    string valueCode?;
+};
+
+public type PartNameUpdateEtnia record {
+    string name?;
+    string valueString?;
+};
+
+# Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). 
+# Para los valores estan dados por la parametrica 'Producto'
+public type consultAlertsResponse_coverage_insurancePlan record {
+    # Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO,NOMBRE_PRODUCTO). 
+    # Para los valores estan dados por la parametrica 'Producto'
+    Identifier[] identifier?;
+};
+
+public type PartNameUpdateName record {
+    string name?;
+    string valueString?;
+};
+
+# Perodo donde la marca medica se encuentra activa
+public type consultAlertsResponse_period record {
+};
+
+# A collection of error, warning, or information messages that result from a system action.
+public type OperationOutcome_Issue record {
+    # Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.
+    string id?;
+    # Indicates whether the issue indicates a variation from successful processing.
+    anydata severity?;
+    # Describes the type of the issue. The system that creates an OperationOutcome SHALL choose the most applicable code from the IssueType value set, and may additional provide its own code for the error in the details element.
+    anydata code?;
+    # Additional details about the error. This may be a text description of the error or a system code that identifies the error.
+    anydata details?;
+};
+
+# Blundle tipo patchFHIR para actualizar contactInformation.
+public type BundleUpdateContactInformation record {
+    # tipo del recurso FHIR.
+    string resourceType?;
+    # tipo del bundle.
+    string 'type?;
+    EntryUpdateContactInformation[] entry?;
+};
+
+public type PartUpdateMaritalStatus record {
+    string name?;
+    record {*PartTypeUpdateMaritalStatus; *PartPathUpdateMaritalStatus; *PartNameUpdateMaritalStatus; *PartValueUpdateMaritalStatus;}[] part?;
+};
+
+# nombre para usar en get /basicData
+public type HumanNameBasicData record {
+    # Nombre de una persona natural
+    HumanName name?;
+};
+
+public type NameExtension record {
+    string url?;
+    string valueString?;
+};
+
+# Objeto que contiene los datos basicos de una persona
+public type CreatePersonBasicData record {
+    string resourceType?;
+    # Identifica los tipos y números de identificación. 
+    # Para las llaves se deben usar las parametricas de llaves 'Patient'. 
+    # Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'
+    FHIRIdentifier[] identifier?;
+    # Contiene los nombres de la persona
+    FHIRHumanName[] name?;
+    # gender of the patient  male | female | other | unknown
+    string gender?;
+    # birthDate of the patient; use YYYY-MM-DD
+    string birthDate?;
+    # Contiene el estado civil de la persona
+    CreatePersonBasicData_maritalStatus maritalStatus?;
+    Telecom[] telecom?;
+    FHIRAddress[] address?;
+    # The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements.
+    CreatePersonBasicData_extension extension?;
+};
+
+public type PartValueUpdateGender record {
+    string name?;
+    string valueIdentifier?;
+};
+
+public type UpdateResponseEntry record {
+    UpdateResponseEntry_response response?;
+};
+
+# Contiene el estado civil de la persona
+public type CreatePersonBasicData_maritalStatus record {
+};
+
+public type PartNameUpdateIdentifier record {
+    string name?;
+    string valueString?;
+};
+
+# Nombre de una persona natural
+public type FHIRHumanName record {
+    # Nombre completo
+    string text?;
+    # first surname
+    string family;
+    HumanNameMothersFamily[] extension?;
+    string[] given;
+};
+
+public type PartUpdateIdentifier record {
+    string name?;
+    record {*PartTypeUpdateIdentifier; *PartPathUpdateIdentifier; *PartNameUpdateIdentifier; *PartValueUpdateIdentifier;}[] part?;
+};
+
+public type ErrorFhir BundleBatchError;
+
+public type PartPathUpdateIdentifier record {
+    string name?;
+    string valueString?;
+};
+
+public type consultAlertsRequest record {
+    # Identifica los tipos y números de identificación
+    Identifier[] identifier;
+    # Objeto que contiene los datos del contrato.
+    consultAlertsRequest_coverage coverage?;
+    # Aplica cuando se quiere consultar para consulta de alerta especifica
+    "T"|"P"|"C"|"M" alerType;
+    # fecha de consulta sobre las marcas medicas
+    string date?;
+    # Filtar por MARCAS MEDICAS vigentes
+    string validMedicalBrands?;
+    # 'Estados de la Marca Medica:
+    # 1 : CONFIRMADA
+    # 2 : POR CONFIRMAR
+    # 3 : DESCARTADO
+    # 4 : FINALIZADO
+    # 5 : REMISION
+    # 6 : TRASLADO'
+    Codeable_2[] clinicalStatus?;
+};
+
+public type CoPatientEtnia_valueCodeableConcept record {
+    string system?;
+    string code?;
+};
+
+public type Address_country record {
+    # Código del país donde pertenece la dirección
+    @constraint:String {maxLength: 10}
+    string code?;
+    # Nombre del país de la dirección
+    @constraint:String {maxLength: 50}
+    string name?;
+};
+
+public type PartValueUpdateName record {
+    string name?;
+    FHIRName[] valueIdentifier?;
+};
+
+# String of characters used to identify a name or a resource
+@constraint:String {pattern: re `^\S*$`}
+public type uri string;
+
+public type PartNameUpdateMaritalStatus record {
+    string name?;
+    string valueString?;
+};
+
+# Objeto que contiene los telefonos de contacto
+public type Telecom record {
+    # Codigo de identificador del telefono
+    @constraint:String {maxLength: 15}
+    string code?;
+    # Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña 'Telecom' 
+    @constraint:String {maxLength: 500}
+    string system;
+    # Numero del telefono
+    @constraint:String {maxLength: 15}
+    string value;
+    # Tipo del dirección, ver parametrica BH  TipoDireccion 
+    string use?;
+};
+
+public type Address_city record {
+    @constraint:String {maxLength: 9}
+    string code?;
+    # Nombre de la ciudad donde pertenece la dirección
+    @constraint:String {maxLength: 254}
+    string name?;
+};
+
+# Contiene los nombres de la persona
+public type PersonBasicData_name record {
+};
+
+public type PartPathContactInformation record {
+    # nombre del parametro en este caso type
+    string name?;
+    # describe el tipo de patchFHIR a ejecutar
+    string valueString?;
+};
+
+# parametro para identificar el tipo de dato a modificar y los datos a modificar en el recurso.
+public type PartValueContactInformation record {
+    # nombre del parametro en este caso type
+    string name?;
+    # describe el tipo de patchFHIR a ejecutar
+    record {*Telecom; *Address;}[] valueContactPoint?;
+};
+
+# parametros para ejecutar la operación del bundle. ver recurso FHIR Parameter.
+public type ParameterUpdateBasicData record {
+    string name?;
+    record {*PartUpdateIdentifier; *PartUpdateName; *PartUpdateGender; *PartUpdateMaritalStatus; *PartUpdateEtnia;}[] part?;
+};
+
+public type CodingMaritalStatus record {
+    string system?;
+    string code?;
+    string display?;
+};
+
+public type PartNameUpdateGender record {
+    string name?;
+    string valueString?;
+};
+
+public type PartPathUpdateEtnia record {
+    string name?;
+    string valueString?;
+};
+
+public type CoPatientEtnia record {
+    string url?;
+    CoPatientEtnia_valueCodeableConcept valueCodeableConcept?;
+};
+
+public type Address_state record {
+    # Código del estado donde pertenece la dirección, en Colombia, representa los departamentos
+    @constraint:String {maxLength: 9}
+    string code?;
+    # Nombre del estado donde pertenece la dirección, en Colombia, representa los departamentos
+    @constraint:String {maxLength: 100}
+    string name?;
+};
+
+# entry para el bundle de updateBasicData
+public type ParameterUpdateContactInformation record {
+    # URL hacia el id paciente.
+    string fullURL?;
+    EntryUpdateContactInformation_resource 'resource?;
+    # datos para la ejecución del request.
+    EntryUpdateContactInformation_request request?;
+};
+
+# bundle de respuesta para operaciones FHIR.
+public type UpdateResponse record {
+    # tipo del recurso.
+    string resourceType?;
+    # id de la transacción.
+    string id?;
+    # tipo del bundle de la respuesta. usar  transaction-response
+    string 'type?;
+    UpdateResponseLink[] link?;
+    UpdateResponseEntry[] entry?;
+};
+
+# Objeto identificador de una entidad
+public type Identifier record {
+    # Elemento que define el valor
+    @constraint:String {maxLength: 200}
+    string 'type;
+    # El valor del identificador
+    @constraint:String {maxLength: 60}
+    string value;
+};
+
+# A collection of error, warning, or information messages that result from a system action.
+public type OperationOutcome record {
+    # This is a OperationOutcome resource
+    anydata resourceType?;
+    # The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.
+    string id?;
+    # An error, warning, or information message that results from a system action.
+    anydata issue?;
+};
+
+public type UpdateResponseIssue_details record {
+    UpdateResponseDetails[] coding?;
+};
+
+public type PartUpdateEtnia record {
+    string name?;
+    record {*PartTypeUpdateEtnia; *PartPathUpdateEtnia; *PartNameUpdateEtnia; *PartValueUpdateEtnia;}[] part?;
+};
+
+public type Period record {
+    # Fecha inicio
+    string 'start?;
+    # Fecha fin
+    string end?;
+};
+
+public type PartPathUpdateMaritalStatus record {
+    string name?;
+    string valueString?;
+};
+
+# Objeto que contiene las direcciones
+public type FHIRAddress record {
+    # Street name, number, direction & P.O. Box etc.
+    string line?;
+    # use one of following   home | work | temp | old | billing
+    string use?;
+    # city of the address. use a parametric value.
+    string city?;
+    # country can be ISO 3166 or other parametric value
+    string country?;
+};
+
+public type MaritalStatus record {
+    # Codigo legal del estado civil
+    decimal code;
+    # Descripción del estado civil
+    @constraint:String {maxLength: 50}
+    string display;
+};
+
+# Objeto identificador de una entidad
+public type FHIRIdentifier record {
+    FHIRIdentifier_type 'type;
+    string system?;
+    string value;
+};
+
+public type PartTypeUpdateGender record {
+    string name?;
+    string valueCode?;
+};
+
+public type PartUpdateName record {
+    string name?;
+    record {*PartTypeUpdateName; *PartPathUpdateName; *PartNameUpdateName; *PartValueUpdateName;}[] part?;
+};
+
+# Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). 
+# Para los valores estan dados por la parametrica 'Producto'
+public type consultAlertsRequest_coverage_insurancePlan record {
+    # Elemento que define el valor
+    @constraint:String {maxLength: 200}
+    string 'type?;
+    # El valor del identificador
+    @constraint:String {maxLength: 60}
+    string value?;
+};
+
+# A concept that may be defined by a formal reference to a terminology or ontology or may be provided by text.
+public type CodeableConcept record {
+    # A reference to a code defined by a terminology system.
+    Coding[] coding?;
+    # A human language representation of the concept as seen/selected/uttered by the user who entered the data and/or which represents the intended meaning of the user.
+    string text?;
+};
+
+# Objeto que contiene todas las alertas de un paciente
+public type consultAlertsResponse record {
+    # Contiene las alertas del usuario a nivel del contrato
+    consultAlertsResponse_contractAlerts[] contractAlerts?;
+    # Alertas del paciente como persona
+    consultAlertsResponse_personAlerts personAlerts?;
+    # Marcas medicas del paciente
+    consultAlertsResponse_medicalAlerts[] medicalAlerts?;
+};
+
+public type BundleBatchError record {
+    string resourceType?;
+    string id?;
+    string 'type?;
+    OperationOutcome[] entry?;
+};
+
+# A string which has at least one character and no leading or trailing whitespace and where there is no whitespace other than single spaces in the contents
+@constraint:String {pattern: re `^[^\s]+(\s[^\s]+)*$`}
+public type code string;
+
+# Objeto que contiene los tipos de objetos codigo - valor
+public type Codeable record {
+    # Codigo del objeto
+    string code?;
+    # Nombre del objeto
+    string value?;
+    # Descripción del objeto
+    string description?;
+    # Nombre del objeto
+    string name?;
+};
+
+# link del bundle de respuesta.
+public type UpdateResponseLink record {
+    # relación con el recurso modificado. use self
+    string relation?;
+    # url al recurso que se modifica
+    string url?;
+};
+
+public type PartValueUpdateMaritalStatus record {
+    string name?;
+    CodingMaritalStatus[] valueCoding?;
+};
+
+# Tipo de observación
+public type consultAlertsResponse_type record {
+};
+
+public type consultAlertsResponse_medicalAlerts record {
+    # Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). 
+    # Para los valores estan dados por la parametrica 'Producto'
+    consultAlertsResponse_coverage_insurancePlan insurancePlan?;
+    # Codigo de la marca medica
+    string code?;
+    # Nombre de la marca media
+    string description?;
+    # Tipo de Exoneración MARCA MEDICA: * EXONERACION TOTAL * EXONERACIÓN TOTAL A PRESTACIONES * EXONERACION TOTAL A MEDICAMENTOS * EXONERA ALGUNAS PRESTACIONES Y MEDICAMENTOS * EXONERA ALGUNAS PRESTACIONES * EXONERA ALGUNOS MEDICAMENTOS * TOTAL DIRECCIONAMIENTO * TOTAL DIRECCIONAMIENTO POR PRESTACIONES * TOTAL DIRECCIONAMIENTO POR MEDICAMENTOS * DIRECCIONA ALGUNAS PRESTACIONES * DIRECCIONA ALGUNOS MEDICAMENTOS
+    string 'type?;
+    # Estados de la Marca Medica: 1 : CONFIRMADA 2 : POR CONFIRMAR 3 : DESCARTADO 4 : FINALIZADO 5 : REMISION 6 : TRASLADO
+    string status?;
+    # Perodo donde la marca medica se encuentra activa
+    consultAlertsResponse_period period?;
+    # M.M. con tipo de condicion RIESGO EN SALUD sera: PUBLICA PRIVADA
+    string visible?;
+    # Tipo Condición, identifica si la marca medica es RS : RIESGO EN SALUD AD : MARCA ADMINISTRATIVA
+    consultAlertsResponse_category category?;
+};
+
+# Objeto que contiene los datos del contrato.
+public type consultAlertsResponse_coverage record {
+    # Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). 
+    # Para los valores estan dados por la parametrica 'Producto'
+    consultAlertsResponse_coverage_insurancePlan insurancePlan?;
+    # Identifica codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.
+    Identifier[] contract?;
+};
+
+public type PartTypeUpdateEtnia record {
+    string name?;
+    string valueCode?;
+};
+
+# Tipo Condición, identifica si la marca medica es RS : RIESGO EN SALUD AD : MARCA ADMINISTRATIVA
+public type consultAlertsResponse_category record {
+};
+
+public type PartUpdateGender record {
+    string name?;
+    record {*PartTypeUpdateGender; *PartPathUpdateGender; *PartNameUpdateGender; *PartValueUpdateGender;}[] part?;
+};
+
+# Nombre de una persona natural
+public type HumanName record {
+    # Nombre completo
+    @constraint:String {maxLength: 4000}
+    string text?;
+    # Primer Nombre
+    @constraint:String {maxLength: 200}
+    string firstName;
+    # Segundo Nombre
+    @constraint:String {maxLength: 200}
+    string secondName?;
+    # Primer Apellido
+    @constraint:String {maxLength: 200}
+    string firstFamily;
+    # Segundo Apellido
+    @constraint:String {maxLength: 200}
+    string secondFamily?;
+};
+
+public type FHIRCodingMaritalStatus record {
+    # URL to FHIR terminology; SHALL use normative terminology http://snomed.info/sct.
+    string system?;
+    string code?;
+    string value?;
+};
+
+# entry para el bundle de updateBasicData
+public type EntryUpdateBasicData record {
+    # URL hacia el id paciente.
+    string fullURL?;
+    EntryUpdateBasicData_resource 'resource?;
+    # datos para la ejecución del request.
+    EntryUpdateBasicData_request request?;
+};
+
+# Objeto que contiene los datos de contacto de una persona
+public type PersonContactData record {
+    # Identifica los tipos y números de identificación. 
+    # Para las llaves se deben usar las parametricas de llaves 'Patient'. 
+    # Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'
+    Identifier[] identifier?;
+    # Contiene el nombre completo de la persona
+    string name?;
+    Telecom[] telecom?;
+    Address[] address?;
+};
+
+public type consultAlertsResponse_alert record {
+    # Observación del contrato
+    string description?;
+    # Tipo de observación
+    consultAlertsResponse_type 'type?;
+};
+
+# datos para la ejecución del request.
+public type EntryUpdateContactInformation_request record {
+    string method?;
+    string url?;
+};
+
+public type UpdateResponseIssue record {
+    # codigo de severidad de la transacción.  fatal | error | warning | information
+    string severity?;
+    # código de la respuesta d ela transacción.  usar lista de http://hl7.org/fhir/R4/codesystem-issue-type.html
+    string code?;
+    UpdateResponseIssue_details details?;
+};
+
+# Alertas del paciente como persona
+public type consultAlertsResponse_personAlerts record {
+};
+
+public type EntryUpdateContactInformation_resource record {
+    # Paremeters
+    string resourceType?;
+    ParameterUpdateContactInformation[] 'parameter?;
+};
+
+public type PartTypeUpdateName record {
+    string name?;
+    string valueCode?;
+};
+
+public type Error record {
+    # Codigo del error funcional
+    string code;
+    # Descripción del error funcional
+    string value;
+};
+
+public type FHIRCodeSystemMaritalStatus record {
+    string system?;
+    string code?;
+};
+
+public type Extension record {*CoPatientEtnia; *BirthPlace;}[];
+
+public type PartValueUpdateIdentifier record {
+    string name?;
+    Identifier[] valueIdentifier?;
+};
+
+public type PartTypeUpdateMaritalStatus record {
+    string name?;
+    string valueCode?;
+};

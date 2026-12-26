@@ -1,0 +1,1551 @@
+type: mcp_server
+version: v4.7.0
+data:
+  id: b11d4e34-9139-497e-bc3f-e7a89bc51e02
+  name: PatientMCP
+  displayName: PatientMCP
+  context: /patient
+  version: "1.0"
+  provider: admin
+  lifeCycleStatus: PUBLISHED
+  hasThumbnail: false
+  isDefaultVersion: false
+  isRevision: false
+  revisionId: 0
+  enableSchemaValidation: false
+  audiences:
+   - all
+  transport:
+   - http
+   - https
+  tags: []
+  policies:
+   - Unlimited
+  organizationPolicies: []
+  authorizationHeader: Authorization
+  apiKeyHeader: ApiKey
+  securityScheme:
+   - oauth_basic_auth_api_key_mandatory
+   - oauth2
+  visibility: PUBLIC
+  visibleRoles: []
+  visibleTenants: []
+  visibleOrganizations:
+   - carbon.super
+  subscriptionAvailability: CURRENT_TENANT
+  subscriptionAvailableTenants: []
+  additionalPropertiesMap: {}
+  accessControl: NONE
+  accessControlRoles: []
+  businessInformation: {}
+  corsConfiguration:
+    corsConfigurationEnabled: true
+    accessControlAllowOrigins:
+     - '*'
+    accessControlAllowCredentials: false
+    accessControlAllowHeaders:
+     - authorization
+     - Access-Control-Allow-Origin
+     - Content-Type
+     - SOAPAction
+     - apikey
+     - Internal-Key
+     - MCP-Protocol-Version
+     - Mcp-Session-Id
+    accessControlAllowMethods:
+     - GET
+     - PUT
+     - POST
+     - DELETE
+     - PATCH
+     - OPTIONS
+  protocolVersion: 2025-06-18
+  createdTime: "1798301671689"
+  lastUpdatedTimestamp: "1798301671862"
+  lastUpdatedTime: 2026-12-26 13:14:31.862
+  subtypeConfiguration:
+    subtype: EXISTING_API
+  scopes: []
+  operations:
+   -
+    id: ""
+    target: actualizarDatosBasicos
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_petitionId" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_aplicationCod" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_terminalId" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_user" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_dateRequest" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_businessFunction" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "requestBody" : {
+            "type" : "object",
+            "contentType" : "application/json",
+            "properties" : {
+              "resourceType" : {
+                "type" : "string",
+                "description" : "tipo del recurso FHIR.",
+                "example" : "Bundle",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "type" : {
+                "type" : "string",
+                "description" : "tipo del bundle.",
+                "example" : "transaction",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "entry" : {
+                "type" : "array",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "fullURL" : {
+                      "type" : "string",
+                      "description" : "URL hacia el id paciente.",
+                      "example" : "patient/123456",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "resource" : {
+                      "type" : "object",
+                      "properties" : {
+                        "resourceType" : {
+                          "type" : "string",
+                          "description" : "Paremeters",
+                          "exampleSetFlag" : false,
+                          "types" : [ "string" ]
+                        },
+                        "parameter" : {
+                          "type" : "array",
+                          "exampleSetFlag" : false,
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "name" : {
+                                "type" : "string",
+                                "example" : "operation",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              },
+                              "part" : {
+                                "type" : "array",
+                                "exampleSetFlag" : false,
+                                "items" : {
+                                  "type" : "object",
+                                  "properties" : {
+                                    "name" : {
+                                      "type" : "string",
+                                      "example" : "operation",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "part" : {
+                                      "type" : "array",
+                                      "exampleSetFlag" : false,
+                                      "items" : {
+                                        "type" : "object",
+                                        "properties" : {
+                                          "name" : {
+                                            "type" : "string",
+                                            "example" : "value",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "valueCode" : {
+                                            "type" : "string",
+                                            "example" : "replace",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "valueString" : {
+                                            "type" : "string",
+                                            "example" : "maritalStatus",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "valueCodeableConcept" : {
+                                            "type" : "array",
+                                            "exampleSetFlag" : false,
+                                            "items" : {
+                                              "type" : "object",
+                                              "properties" : { },
+                                              "exampleSetFlag" : false,
+                                              "types" : [ "object" ]
+                                            },
+                                            "types" : [ "array" ]
+                                          }
+                                        },
+                                        "exampleSetFlag" : false,
+                                        "types" : [ "object" ]
+                                      },
+                                      "types" : [ "array" ]
+                                    }
+                                  },
+                                  "exampleSetFlag" : false,
+                                  "types" : [ "object" ]
+                                },
+                                "types" : [ "array" ]
+                              }
+                            },
+                            "exampleSetFlag" : false,
+                            "types" : [ "object" ]
+                          },
+                          "types" : [ "array" ]
+                        }
+                      },
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    },
+                    "request" : {
+                      "type" : "object",
+                      "properties" : {
+                        "method" : {
+                          "type" : "string",
+                          "example" : "PATCH",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        },
+                        "url" : {
+                          "type" : "string",
+                          "description" : "url al recurso a actualizar.",
+                          "example" : "Patient?identifier=BH|123456",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        }
+                      },
+                      "description" : "datos para la ejecución del request.",
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              }
+            }
+          }
+        },
+        "required" : [ "header_aplicationCod", "header_dateRequest", "header_businessFunction", "requestBody" ]
+      }
+    description: Utilice un PatchFhir para realizar la actualización del basic data
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /updateBasicData
+        verb: POST
+   -
+    id: ""
+    target: actualizarDatosContacto
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_petitionId" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_applicationID" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_terminalId" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_user" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_dateRequest" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_businessFunction" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "requestBody" : {
+            "type" : "object",
+            "contentType" : "application/json",
+            "properties" : {
+              "resourceType" : {
+                "type" : "string",
+                "description" : "tipo del recurso FHIR.",
+                "example" : "Bundle",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "type" : {
+                "type" : "string",
+                "description" : "tipo del bundle.",
+                "example" : "transaction",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "entry" : {
+                "type" : "array",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "fullURL" : {
+                      "type" : "string",
+                      "description" : "URL hacia el id paciente.",
+                      "example" : "patient/123456",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "resource" : {
+                      "type" : "object",
+                      "properties" : {
+                        "resourceType" : {
+                          "type" : "string",
+                          "description" : "Paremeters",
+                          "exampleSetFlag" : false,
+                          "types" : [ "string" ]
+                        },
+                        "parameter" : {
+                          "type" : "array",
+                          "exampleSetFlag" : false,
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "name" : {
+                                "type" : "string",
+                                "example" : "operation",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              },
+                              "part" : {
+                                "type" : "array",
+                                "exampleSetFlag" : false,
+                                "items" : {
+                                  "type" : "object",
+                                  "properties" : {
+                                    "name" : {
+                                      "type" : "string",
+                                      "description" : "nombre del parametro en este caso type",
+                                      "example" : "value",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueCode" : {
+                                      "type" : "string",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "example" : "replace",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueString" : {
+                                      "type" : "string",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "example" : "patient",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueContactPoint" : {
+                                      "type" : "array",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "exampleSetFlag" : false,
+                                      "items" : {
+                                        "required" : [ "city", "state", "system", "text", "use", "value" ],
+                                        "type" : "object",
+                                        "properties" : {
+                                          "code" : {
+                                            "maxLength" : 15,
+                                            "type" : "string",
+                                            "description" : "Codigo de identificador de la dirección",
+                                            "example" : "55496466",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "system" : {
+                                            "maxLength" : 500,
+                                            "type" : "string",
+                                            "description" : "Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña 'Telecom' ",
+                                            "example" : "TELEFONO_CONTACTO_PRINCIPAL",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "value" : {
+                                            "maxLength" : 15,
+                                            "type" : "string",
+                                            "description" : "Numero del telefono",
+                                            "example" : "3115555555",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "use" : {
+                                            "maxLength" : 500,
+                                            "type" : "string",
+                                            "description" : "Tipo del dirección, ver parametrica BH  TipoDireccion ",
+                                            "example" : "Residencia",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "text" : {
+                                            "maxLength" : 255,
+                                            "type" : "string",
+                                            "example" : "Calle 100 # 11b - 67",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "city" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 9,
+                                                "type" : "string",
+                                                "example" : "001",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 254,
+                                                "type" : "string",
+                                                "description" : "Nombre de la ciudad donde pertenece la dirección",
+                                                "example" : "Bogota",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          },
+                                          "state" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 9,
+                                                "type" : "string",
+                                                "description" : "Código del estado donde pertenece la dirección, en Colombia, representa los departamentos",
+                                                "example" : "11",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 100,
+                                                "type" : "string",
+                                                "description" : "Nombre del estado donde pertenece la dirección, en Colombia, representa los departamentos",
+                                                "example" : "Bogotá",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          },
+                                          "country" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 10,
+                                                "type" : "string",
+                                                "description" : "Código del país donde pertenece la dirección",
+                                                "example" : "170",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 50,
+                                                "type" : "string",
+                                                "description" : "Nombre del país de la dirección",
+                                                "example" : "Colombia",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          }
+                                        },
+                                        "exampleSetFlag" : false,
+                                        "types" : [ "object" ]
+                                      },
+                                      "types" : [ "array" ]
+                                    }
+                                  },
+                                  "exampleSetFlag" : false,
+                                  "types" : [ "object" ]
+                                },
+                                "types" : [ "array" ]
+                              }
+                            },
+                            "exampleSetFlag" : false,
+                            "types" : [ "object" ]
+                          },
+                          "types" : [ "array" ]
+                        }
+                      },
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    },
+                    "request" : {
+                      "type" : "object",
+                      "properties" : {
+                        "method" : {
+                          "type" : "string",
+                          "example" : "PATCH",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        },
+                        "url" : {
+                          "type" : "string",
+                          "example" : "Patient/123456",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        }
+                      },
+                      "description" : "datos para la ejecución del request.",
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              }
+            }
+          }
+        },
+        "required" : [ "header_applicationID", "header_dateRequest", "header_businessFunction", "requestBody" ]
+      }
+    description: Capacidad para actualizar los datos de contacto de un paciente.
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /updateContactInformation
+        verb: POST
+   -
+    id: ""
+    target: consultarAlertasPacientes
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_idPeticion" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_codAplicacion" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_idTerminal" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_usuario" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_fechaPeticion" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_funcionNegocio" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "requestBody" : {
+            "type" : "object",
+            "contentType" : "application/json",
+            "properties" : {
+              "identifier" : {
+                "type" : "array",
+                "description" : "Identifica los tipos y números de identificación",
+                "example" : [ {
+                  "type" : "TIPO_IDENTIFICACION",
+                  "value" : "CC"
+                }, {
+                  "type" : "NUMERO_IDENTIFICACION",
+                  "value" : "123456"
+                } ],
+                "exampleSetFlag" : true,
+                "items" : {
+                  "required" : [ "type", "value" ],
+                  "type" : "object",
+                  "properties" : {
+                    "type" : {
+                      "maxLength" : 200,
+                      "type" : "string",
+                      "description" : "Elemento que define el valor",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ]
+                    },
+                    "value" : {
+                      "maxLength" : 60,
+                      "type" : "string",
+                      "description" : "El valor del identificador",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ]
+                    }
+                  },
+                  "description" : "Objeto identificador de una entidad",
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              },
+              "coverage" : {
+                "type" : "object",
+                "properties" : {
+                  "insurancePlan" : {
+                    "type" : "object",
+                    "properties" : {
+                      "type" : {
+                        "maxLength" : 200,
+                        "type" : "string",
+                        "description" : "Elemento que define el valor",
+                        "example" : "CODIGO_PRODUCTO",
+                        "exampleSetFlag" : true,
+                        "types" : [ "string" ]
+                      },
+                      "value" : {
+                        "maxLength" : 60,
+                        "type" : "string",
+                        "description" : "El valor del identificador",
+                        "example" : "30",
+                        "exampleSetFlag" : true,
+                        "types" : [ "string" ]
+                      }
+                    },
+                    "description" : "Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). \n Para los valores estan dados por la parametrica 'Producto'",
+                    "exampleSetFlag" : false,
+                    "types" : [ "object" ]
+                  },
+                  "contract" : {
+                    "type" : "array",
+                    "description" : "Codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.",
+                    "example" : [ {
+                      "type" : "PLAN",
+                      "value" : "10"
+                    }, {
+                      "type" : "CONTRATO",
+                      "value" : "123"
+                    }, {
+                      "type" : "FAMILIA",
+                      "value" : "1"
+                    } ],
+                    "exampleSetFlag" : true,
+                    "items" : {
+                      "required" : [ "type", "value" ],
+                      "type" : "object",
+                      "properties" : {
+                        "type" : {
+                          "maxLength" : 200,
+                          "type" : "string",
+                          "description" : "Elemento que define el valor",
+                          "exampleSetFlag" : false,
+                          "types" : [ "string" ]
+                        },
+                        "value" : {
+                          "maxLength" : 60,
+                          "type" : "string",
+                          "description" : "El valor del identificador",
+                          "exampleSetFlag" : false,
+                          "types" : [ "string" ]
+                        }
+                      },
+                      "description" : "Objeto identificador de una entidad",
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    },
+                    "types" : [ "array" ]
+                  }
+                },
+                "description" : "Objeto que contiene los datos del contrato.",
+                "exampleSetFlag" : false,
+                "types" : [ "object" ]
+              },
+              "alerType" : {
+                "type" : "string",
+                "description" : "Aplica cuando se quiere consultar para consulta de alerta especifica",
+                "exampleSetFlag" : false,
+                "types" : [ "string" ],
+                "enum" : [ "T", "P", "C", "M" ]
+              },
+              "date" : {
+                "type" : "string",
+                "description" : "fecha de consulta sobre las marcas medicas",
+                "format" : "date",
+                "example" : 1650240000000,
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "validMedicalBrands" : {
+                "type" : "string",
+                "description" : "Filtar por MARCAS MEDICAS vigentes",
+                "example" : "V ... vigentes",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "clinicalStatus" : {
+                "type" : "array",
+                "description" : "'Estados de la Marca Medica:\n            1 : CONFIRMADA\n            2 : POR CONFIRMAR\n            3 : DESCARTADO\n            4 : FINALIZADO\n            5 : REMISION\n            6 : TRASLADO'",
+                "example" : [ {
+                  "code" : "1 ... CONFIRMADA"
+                }, {
+                  "code" : "5 ... REMISION"
+                } ],
+                "exampleSetFlag" : true,
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "type" : "string",
+                      "description" : "Codigo del objeto",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ]
+                    },
+                    "value" : {
+                      "type" : "string",
+                      "description" : "Nombre del objeto",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ],
+                      "default" : "null"
+                    },
+                    "description" : {
+                      "type" : "string",
+                      "description" : "Descripción del objeto",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ],
+                      "default" : "null"
+                    },
+                    "name" : {
+                      "type" : "string",
+                      "description" : "Nombre del objeto",
+                      "exampleSetFlag" : false,
+                      "types" : [ "string" ],
+                      "default" : "null"
+                    }
+                  },
+                  "description" : "Objeto que contiene los objetos parametricas",
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              }
+            },
+            "required" : [ "alerType", "identifier" ]
+          }
+        },
+        "required" : [ "header_codAplicacion", "header_fechaPeticion", "header_funcionNegocio", "requestBody" ]
+      }
+    description: "Capacidad donde se consultan las marcas que tiene un paciente a nivel de persona, contrato o medicas"
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /consultAlerts
+        verb: POST
+   -
+    id: ""
+    target: consultarDatosBasicos
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_idPeticion" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_codAplicacion" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_idTerminal" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_usuario" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_fechaPeticion" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_funcionNegocio" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "header_tipoConsulta" : {
+            "type" : "string",
+            "description" : "Codigo de consulta por la cual se va a realizar la busqueda"
+          },
+          "query_identificationNumber" : {
+            "type" : "string",
+            "description" : "Número de identificación de la persona a buscar"
+          },
+          "query_identificationType" : {
+            "type" : "string",
+            "description" : "Código del tipo de identificación de la persona a buscar, possibles valores ver parametrica TipoIdentificacion"
+          },
+          "query_firstName" : {
+            "type" : "string",
+            "description" : "primer nombre de la persona a buscar"
+          },
+          "query_secondName" : {
+            "type" : "string",
+            "description" : "Segundo nombre de la persona a buscar"
+          },
+          "query_firstFamily" : {
+            "type" : "string",
+            "description" : "Primer apellido de la persona a buscar"
+          },
+          "query_secondFamily" : {
+            "type" : "string",
+            "description" : "Segundo apellido de la persona a buscar"
+          },
+          "query_birthDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "fecha de nacimiento de la persona a buscar formato YYYYMMDD"
+          }
+        },
+        "required" : [ "header_codAplicacion", "header_fechaPeticion", "header_funcionNegocio", "header_tipoConsulta" ]
+      }
+    description: "Tipos de consulta: \n 1: Búsqueda por identificación: Para este tipo de búsqueda se utiliza los parámetros identificationNumber (requerido para este tipo de consulta) e identificationType  \n 2: Búsqueda por nombre: Para este tipo de búsqueda se utiliza los parámetros firstName (requerido para este tipo de consulta), secondName , firstFamily (requerido para este tipo de consulta), secondFamily y birthDate"
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /basicData
+        verb: GET
+   -
+    id: ""
+    target: consultarDatosContacto
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_petitionId" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_ApplicationCod" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_terminalId" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_usuario" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_requestDate" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_businessFunction" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "query_identificationNumber" : {
+            "type" : "string",
+            "description" : "Número de identificación de la persona a buscar"
+          },
+          "query_identificationType" : {
+            "type" : "string",
+            "description" : "Código del tipo de identificación de la persona a buscar, possibles valores ver parametrica TipoIdentificacion"
+          }
+        },
+        "required" : [ "header_ApplicationCod", "header_requestDate", "header_businessFunction" ]
+      }
+    description: Capacidad donde se puede consultar los datos de contacto como telefonos y direcciones de una persona
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /contactInformation
+        verb: GET
+   -
+    id: ""
+    target: crearDatosContacto
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_petitionId" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_applicationID" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_terminalId" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_user" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_dateRequest" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_businessFunction" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "requestBody" : {
+            "type" : "object",
+            "contentType" : "application/json",
+            "properties" : {
+              "resourceType" : {
+                "type" : "string",
+                "description" : "tipo del recurso FHIR.",
+                "example" : "Bundle",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "type" : {
+                "type" : "string",
+                "description" : "tipo del bundle.",
+                "example" : "transaction",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "entry" : {
+                "type" : "array",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "fullURL" : {
+                      "type" : "string",
+                      "description" : "URL hacia el id paciente.",
+                      "example" : "patient/123456",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "resource" : {
+                      "type" : "object",
+                      "properties" : {
+                        "resourceType" : {
+                          "type" : "string",
+                          "description" : "Paremeters",
+                          "exampleSetFlag" : false,
+                          "types" : [ "string" ]
+                        },
+                        "parameter" : {
+                          "type" : "array",
+                          "exampleSetFlag" : false,
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "name" : {
+                                "type" : "string",
+                                "example" : "operation",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              },
+                              "part" : {
+                                "type" : "array",
+                                "exampleSetFlag" : false,
+                                "items" : {
+                                  "type" : "object",
+                                  "properties" : {
+                                    "name" : {
+                                      "type" : "string",
+                                      "description" : "nombre del parametro en este caso type",
+                                      "example" : "value",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueCode" : {
+                                      "type" : "string",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "example" : "replace",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueString" : {
+                                      "type" : "string",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "example" : "patient",
+                                      "exampleSetFlag" : true,
+                                      "types" : [ "string" ]
+                                    },
+                                    "valueContactPoint" : {
+                                      "type" : "array",
+                                      "description" : "describe el tipo de patchFHIR a ejecutar",
+                                      "exampleSetFlag" : false,
+                                      "items" : {
+                                        "required" : [ "city", "state", "system", "text", "use", "value" ],
+                                        "type" : "object",
+                                        "properties" : {
+                                          "code" : {
+                                            "maxLength" : 15,
+                                            "type" : "string",
+                                            "description" : "Codigo de identificador de la dirección",
+                                            "example" : "55496466",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "system" : {
+                                            "maxLength" : 500,
+                                            "type" : "string",
+                                            "description" : "Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña 'Telecom' ",
+                                            "example" : "TELEFONO_CONTACTO_PRINCIPAL",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "value" : {
+                                            "maxLength" : 15,
+                                            "type" : "string",
+                                            "description" : "Numero del telefono",
+                                            "example" : "3115555555",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "use" : {
+                                            "maxLength" : 500,
+                                            "type" : "string",
+                                            "description" : "Tipo del dirección, ver parametrica BH  TipoDireccion ",
+                                            "example" : "Residencia",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "text" : {
+                                            "maxLength" : 255,
+                                            "type" : "string",
+                                            "example" : "Calle 100 # 11b - 67",
+                                            "exampleSetFlag" : true,
+                                            "types" : [ "string" ]
+                                          },
+                                          "city" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 9,
+                                                "type" : "string",
+                                                "example" : "001",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 254,
+                                                "type" : "string",
+                                                "description" : "Nombre de la ciudad donde pertenece la dirección",
+                                                "example" : "Bogota",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          },
+                                          "state" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 9,
+                                                "type" : "string",
+                                                "description" : "Código del estado donde pertenece la dirección, en Colombia, representa los departamentos",
+                                                "example" : "11",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 100,
+                                                "type" : "string",
+                                                "description" : "Nombre del estado donde pertenece la dirección, en Colombia, representa los departamentos",
+                                                "example" : "Bogotá",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          },
+                                          "country" : {
+                                            "type" : "object",
+                                            "properties" : {
+                                              "code" : {
+                                                "maxLength" : 10,
+                                                "type" : "string",
+                                                "description" : "Código del país donde pertenece la dirección",
+                                                "example" : "170",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              },
+                                              "name" : {
+                                                "maxLength" : 50,
+                                                "type" : "string",
+                                                "description" : "Nombre del país de la dirección",
+                                                "example" : "Colombia",
+                                                "exampleSetFlag" : true,
+                                                "types" : [ "string" ]
+                                              }
+                                            },
+                                            "exampleSetFlag" : false,
+                                            "types" : [ "object" ]
+                                          }
+                                        },
+                                        "exampleSetFlag" : false,
+                                        "types" : [ "object" ]
+                                      },
+                                      "types" : [ "array" ]
+                                    }
+                                  },
+                                  "exampleSetFlag" : false,
+                                  "types" : [ "object" ]
+                                },
+                                "types" : [ "array" ]
+                              }
+                            },
+                            "exampleSetFlag" : false,
+                            "types" : [ "object" ]
+                          },
+                          "types" : [ "array" ]
+                        }
+                      },
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    },
+                    "request" : {
+                      "type" : "object",
+                      "properties" : {
+                        "method" : {
+                          "type" : "string",
+                          "example" : "PATCH",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        },
+                        "url" : {
+                          "type" : "string",
+                          "example" : "Patient/123456",
+                          "exampleSetFlag" : true,
+                          "types" : [ "string" ]
+                        }
+                      },
+                      "description" : "datos para la ejecución del request.",
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              }
+            }
+          }
+        },
+        "required" : [ "header_applicationID", "header_dateRequest", "header_businessFunction", "requestBody" ]
+      }
+    description: Capacidad para actualizar los datos de contacto de un paciente.
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /CreateContactInformation
+        verb: POST
+   -
+    id: ""
+    target: post_createBasicData
+    feature: TOOL
+    authType: Application & Application User
+    throttlingPolicy: Unlimited
+    scopes: []
+    schemaDefinition: |-
+      {
+        "type" : "object",
+        "properties" : {
+          "header_petitionId" : {
+            "type" : "string",
+            "description" : "Identificador único de la petición"
+          },
+          "header_aplicationCod" : {
+            "type" : "string",
+            "description" : "Código de la aplicación que dispara la petición"
+          },
+          "header_terminalId" : {
+            "type" : "string",
+            "description" : "IP desde donde se origina la petición"
+          },
+          "header_user" : {
+            "type" : "string",
+            "description" : "Usuario de sesión que dispara la petición"
+          },
+          "header_dateRequest" : {
+            "type" : "string",
+            "format" : "date-time",
+            "description" : "Fecha del sistema"
+          },
+          "header_businessFunction" : {
+            "type" : "string",
+            "description" : "Función de negocio donde se esta haciendo uso del servicio"
+          },
+          "requestBody" : {
+            "type" : "object",
+            "contentType" : "application/json",
+            "properties" : {
+              "resourceType" : {
+                "type" : "string",
+                "example" : "Patient",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "identifier" : {
+                "type" : "array",
+                "description" : "Identifica los tipos y números de identificación. \n Para las llaves se deben usar las parametricas de llaves 'Patient'. \n Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "required" : [ "type", "value" ],
+                  "type" : "object",
+                  "properties" : {
+                    "type" : {
+                      "type" : "object",
+                      "properties" : {
+                        "coding" : {
+                          "type" : "array",
+                          "exampleSetFlag" : false,
+                          "items" : {
+                            "type" : "object",
+                            "properties" : {
+                              "system" : {
+                                "type" : "string",
+                                "example" : "BH",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              },
+                              "code" : {
+                                "type" : "string",
+                                "example" : "CC",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              },
+                              "display" : {
+                                "type" : "string",
+                                "example" : "CÉDULA DE CIUDADANÍA",
+                                "exampleSetFlag" : true,
+                                "types" : [ "string" ]
+                              }
+                            },
+                            "exampleSetFlag" : false,
+                            "types" : [ "object" ]
+                          },
+                          "types" : [ "array" ]
+                        }
+                      },
+                      "exampleSetFlag" : false,
+                      "types" : [ "object" ]
+                    },
+                    "system" : {
+                      "type" : "string",
+                      "example" : "BH",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "value" : {
+                      "type" : "string",
+                      "example" : "123456",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    }
+                  },
+                  "description" : "Objeto identificador de una entidad",
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              },
+              "name" : {
+                "type" : "array",
+                "description" : "Contiene los nombres de la persona",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "required" : [ "family", "given" ],
+                  "type" : "object",
+                  "properties" : {
+                    "text" : {
+                      "type" : "string",
+                      "description" : "Nombre completo",
+                      "example" : "Maria Paula Perez Diaz",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "family" : {
+                      "type" : "string",
+                      "description" : "first surname",
+                      "example" : "Perez",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "extension" : {
+                      "type" : "array",
+                      "exampleSetFlag" : false,
+                      "items" : {
+                        "type" : "object",
+                        "properties" : {
+                          "url" : {
+                            "type" : "string",
+                            "example" : "humanname-mothers-family",
+                            "exampleSetFlag" : true,
+                            "types" : [ "string" ]
+                          },
+                          "valueString" : {
+                            "type" : "string",
+                            "example" : "Diaz",
+                            "exampleSetFlag" : true,
+                            "types" : [ "string" ]
+                          }
+                        },
+                        "exampleSetFlag" : false,
+                        "types" : [ "object" ]
+                      },
+                      "types" : [ "array" ]
+                    },
+                    "given" : {
+                      "type" : "array",
+                      "example" : [ "Maria", "Paula" ],
+                      "exampleSetFlag" : true,
+                      "items" : {
+                        "type" : "string",
+                        "exampleSetFlag" : false,
+                        "types" : [ "string" ]
+                      },
+                      "types" : [ "array" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              },
+              "gender" : {
+                "type" : "string",
+                "description" : "gender of the patient  male | female | other | unknown",
+                "example" : "female",
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "birthDate" : {
+                "type" : "string",
+                "description" : "birthDate of the patient; use YYYY-MM-DD",
+                "format" : "date",
+                "example" : 1577836800000,
+                "exampleSetFlag" : true,
+                "types" : [ "string" ]
+              },
+              "maritalStatus" : {
+                "type" : "object",
+                "description" : "Contiene el estado civil de la persona",
+                "exampleSetFlag" : false,
+                "types" : [ "object" ]
+              },
+              "telecom" : {
+                "type" : "array",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "required" : [ "system", "value" ],
+                  "type" : "object",
+                  "properties" : {
+                    "code" : {
+                      "maxLength" : 15,
+                      "type" : "string",
+                      "description" : "Codigo de identificador del telefono",
+                      "example" : "55496466",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "system" : {
+                      "maxLength" : 500,
+                      "type" : "string",
+                      "description" : "Tipo del telefono, los valores de dominion estan referenciados en el archivo de llaves en la pestaña 'Telecom' ",
+                      "example" : "TELEFONO_CONTACTO_PRINCIPAL",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "value" : {
+                      "maxLength" : 15,
+                      "type" : "string",
+                      "description" : "Numero del telefono",
+                      "example" : "3115555555",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "use" : {
+                      "type" : "string",
+                      "description" : "Tipo del dirección, ver parametrica BH  TipoDireccion ",
+                      "example" : "Residencia",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              },
+              "address" : {
+                "type" : "array",
+                "exampleSetFlag" : false,
+                "items" : {
+                  "type" : "object",
+                  "properties" : {
+                    "line" : {
+                      "type" : "string",
+                      "description" : "Street name, number, direction & P.O. Box etc.",
+                      "example" : "Autopista Norte, 127-00 int 6 casa 2",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "use" : {
+                      "type" : "string",
+                      "description" : "use one of following   home | work | temp | old | billing",
+                      "example" : "home",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "city" : {
+                      "type" : "string",
+                      "description" : "city of the address. use a parametric value.",
+                      "example" : "11001",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    },
+                    "country" : {
+                      "type" : "string",
+                      "description" : "country can be ISO 3166 or other parametric value",
+                      "example" : "COL",
+                      "exampleSetFlag" : true,
+                      "types" : [ "string" ]
+                    }
+                  },
+                  "exampleSetFlag" : false,
+                  "types" : [ "object" ]
+                },
+                "types" : [ "array" ]
+              },
+              "extension" : {
+                "type" : "object",
+                "description" : "The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements.",
+                "exampleSetFlag" : false,
+                "types" : [ "object" ]
+              }
+            }
+          }
+        },
+        "required" : [ "header_aplicationCod", "header_dateRequest", "header_businessFunction", "requestBody" ]
+      }
+    description: Capacidad para crear basic data.
+    operationPolicies:
+      request: []
+      response: []
+      fault: []
+    apiOperationMapping:
+      apiId: 28a42807-7330-4a47-86f0-5368e0d7d40b
+      apiName: Patient_API
+      apiVersion: 1.0.0
+      apiContext: /patient_api/1.0.0
+      backendOperation:
+        target: /createBasicData
+        verb: POST
+  categories: []
+  keyManagers:
+   - all
+  gatewayVendor: wso2
+  gatewayType: wso2/synapse
+  initiatedFromGateway: false
+  organizationId: carbon.super

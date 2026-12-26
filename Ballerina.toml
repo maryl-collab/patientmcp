@@ -1,0 +1,3 @@
+[workspace]
+title = "PatientMCP"
+packages = ["patientmcp", "untitled"]

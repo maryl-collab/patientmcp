@@ -1,0 +1,9 @@
+[package]
+org = "keraltyia"
+name = "patientmcp"
+version = "0.1.0"
+distribution = "2201.14.2"
+title = "PatientMCP"
+
+[build-options]
+sticky = true
