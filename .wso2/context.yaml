@@ -1,0 +1,6 @@
+version: 2
+contexts:
+  - org: '1000'
+    project: default
+  - org: '1000'
+    project: poc-ia

@@ -11,7 +11,7 @@ listener mcpv2:StreamableHttpListener mcpListener = check new (9090);
         version: "\"1.0.0\""
     }
 }
-service mcpv2:StreamableHttpService /patient_api on mcpListener {
+service mcpv2:StreamableHttpService /mcp on mcpListener {
 
     # actualizarDatosBasicos
     #
@@ -91,3 +91,4 @@ service mcpv2:StreamableHttpService /patient_api on mcpListener {
     }
 
 }
+

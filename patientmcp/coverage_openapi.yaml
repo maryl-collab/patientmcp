@@ -1,0 +1,394 @@
+openapi: 3.0.3
+info:
+  title: Coverage_API
+  version: V.1.0.2
+servers:
+- url: https://{gateway}/coverage_api/V.1.0.2
+  variables:
+    gateway:
+      default: localhost:8243
+security:
+- bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /coverageHeader:
+    post:
+      operationId: consultarEncabezadoCovertura
+      summary: consultarEncabezadoCovertura
+      description: Permite consultar el estado de la cobertura de un paciente en particular o del grupo familiar. ,  se utiliza los parámetros subject.identifier(Key = NUMERO_IDENTIFICACION como obligatorio y TIPO_IDENTIFICACION como opcional) adicional es posible consultar por coverage.insurancePlan.identifier (Key = CODIGO_PRODUCTO)  y coverage.contract.identifier (Keys = PLAN,CONTRATO, FAMILIA). El argumento swFamily permite consultar todos los pacientes de los contratos cuando este se encuentra en valor 'true', el tag patient permite realizar un filtro a los pacientes por edad y parentesco al cotizante o titular de la familia. El atributo lastValid retorna el o los ultimos contratos vigentes a la fecha.
+      parameters:
+      - name: idPeticion
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: codAplicacion
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: idTerminal
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: usuario
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: fechaPeticion
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: funcionNegocio
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patient:
+                  type: object
+                  properties:
+                    identifier:
+                      type: array
+                      description: Identifica los tipos y números de identificación
+                      example:
+                      - type: TIPO_IDENTIFICACION
+                        value: CC
+                      - type: NUMERO_IDENTIFICACION
+                        value: '123456'
+                      items:
+                        required:
+                        - type
+                        - value
+                        type: object
+                        properties:
+                          type:
+                            maxLength: 200
+                            type: string
+                            description: Elemento que define el valor
+                          value:
+                            maxLength: 60
+                            type: string
+                            description: El valor del identificador
+                        description: Objeto identificador de una entidad
+                    minAge:
+                      type: number
+                      description: Edad minima de la persona en años, solo aplica cuando el swFamily se encuentra en true
+                      example: 0.0
+                    maxAge:
+                      type: number
+                      description: Edad maxima de la persona en años, solo aplica cuando el swFamily se encuentra en true
+                      example: 18.0
+                    relationship:
+                      type: number
+                      description: 'Codigo del parentesco de la persona, los valores de domino estan dado por la parametrica ''Parentesco'' (codigoLegal), solo aplica cuando el swFamily se encuentra en true '
+                      example: 1.0
+                  description: Filtro de pacientes
+                coverage:
+                  type: object
+                  properties:
+                    insurancePlan:
+                      type: object
+                      properties:
+                        type:
+                          maxLength: 200
+                          type: string
+                          description: Elemento que define el valor
+                          example: CODIGO_PRODUCTO
+                        value:
+                          maxLength: 60
+                          type: string
+                          description: El valor del identificador
+                          example: '30'
+                      description: "Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). \n Para los valores estan dados por la parametrica 'Producto'"
+                    contract:
+                      type: array
+                      description: Identifica codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.
+                      example:
+                      - type: PLAN
+                        value: '10'
+                      - type: CONTRATO
+                        value: '123'
+                      - type: FAMILIA
+                        value: '1'
+                      items:
+                        required:
+                        - type
+                        - value
+                        type: object
+                        properties:
+                          type:
+                            maxLength: 200
+                            type: string
+                            description: Elemento que define el valor
+                          value:
+                            maxLength: 60
+                            type: string
+                            description: El valor del identificador
+                        description: Objeto identificador de una entidad
+                  description: Objeto que contiene los datos del contrato.
+                swFamily:
+                  type: boolean
+                  description: Indica si en los campos de respuesta debe traer los pacientes del contrato
+                  example: true
+                lastValid:
+                  type: boolean
+                  description: Indica si debe traer solamente el ultimo o ultimos contratos vigentes a la fecha de la consulta por producto plan
+                  example: true
+                date:
+                  type: string
+                  description: Fecha de prestación del servicio
+                  format: date-time
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
+  /coverageRequest:
+    post:
+      operationId: contactInformationPractitioner
+      summary: contactInformationPractitioner
+      description: La busqueda puede ser por sucursal o por tipo y numero de identificación del prestador
+      parameters:
+      - name: idPeticion
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Identificador único de la petición
+      - name: codAplicacion
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Código de la aplicación que dispara la petición
+      - name: idTerminal
+        in: header
+        required: false
+        schema:
+          type: string
+        description: IP desde donde se origina la petición
+      - name: usuario
+        in: header
+        required: false
+        schema:
+          type: string
+        description: Usuario de sesión que dispara la petición
+      - name: fechaPeticion
+        in: header
+        required: true
+        schema:
+          type: string
+          format: date-time
+        description: Fecha del sistema
+      - name: funcionNegocio
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Función de negocio donde se esta haciendo uso del servicio
+      - name: tipoConsulta
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Codigo de consulta por la cual se va a realizar la busqueda
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patient:
+                  type: object
+                  properties:
+                    identifier:
+                      type: array
+                      description: Identifica los tipos y números de identificación
+                      example:
+                      - type: TIPO_IDENTIFICACION
+                        value: CC
+                      - type: NUMERO_IDENTIFICACION
+                        value: '123456'
+                      items:
+                        required:
+                        - type
+                        - value
+                        type: object
+                        properties:
+                          type:
+                            maxLength: 200
+                            type: string
+                            description: Elemento que define el valor
+                          value:
+                            maxLength: 60
+                            type: string
+                            description: El valor del identificador
+                        description: Objeto identificador de una entidad
+                  description: "Objeto que contiene los datos de identificación del paciente \n Para las llaves se deben usar las parametricas de llaves 'Patient'. \n Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'"
+                coverage:
+                  type: object
+                  properties:
+                    insurancePlan:
+                      type: object
+                      properties:
+                        type:
+                          maxLength: 200
+                          type: string
+                          description: Elemento que define el valor
+                          example: CODIGO_PRODUCTO
+                        value:
+                          maxLength: 60
+                          type: string
+                          description: El valor del identificador
+                          example: '30'
+                      description: "Datos de la aseguradora. Para las llaves se deben usar las parametricas de llaves 'InsurancePlan' (CODIGO_PRODUCTO). \n Para los valores estan dados por la parametrica 'Producto'"
+                    contract:
+                      type: array
+                      description: Identifica codigos que identifica el contrato. Para las llaves se deben usar las parametricas de llaves 'Contract' en donde los valores la llave 'PLAN' esta dada por la parametrica 'Plan'.
+                      example:
+                      - type: PLAN
+                        value: '10'
+                      - type: CONTRATO
+                        value: '123'
+                      - type: FAMILIA
+                        value: '1'
+                      items:
+                        required:
+                        - type
+                        - value
+                        type: object
+                        properties:
+                          type:
+                            maxLength: 200
+                            type: string
+                            description: Elemento que define el valor
+                          value:
+                            maxLength: 60
+                            type: string
+                            description: El valor del identificador
+                        description: Objeto identificador de una entidad
+                  description: Objeto que contiene los datos del contrato.
+                procedure:
+                  type: array
+                  description: Datos de las prestaciones a consultar
+                  items:
+                    required:
+                    - identifier
+                    type: object
+                    properties:
+                      identifier:
+                        type: array
+                        description: 'Identifica codigos de la prestacion,  Para las llaves se deben usar las parametricas de llaves ''Procedure'':'
+                        example:
+                        - type: CODIGO_BH
+                          value: '123456'
+                        items:
+                          required:
+                          - type
+                          - value
+                          type: object
+                          properties:
+                            type:
+                              maxLength: 200
+                              type: string
+                              description: Elemento que define el valor
+                            value:
+                              maxLength: 60
+                              type: string
+                              description: El valor del identificador
+                          description: Objeto identificador de una entidad
+                      encounter:
+                        type: object
+                        properties:
+                          class:
+                            type: object
+                            properties:
+                              code:
+                                type: number
+                                description: Codigo del tipo de atención
+                                example: 1.0
+                            description: Tipo de atencion
+                        description: Contiene la información de la forma de atención a la prestación
+                      quantity:
+                        type: number
+                        description: Cantidad de la prestación, no es obligatorio, por defecto es 1
+                        example: 1.0
+                    description: Prestaciones a validar el estado habilitado
+                practitioner:
+                  maxItems: 2
+                  minItems: 1
+                  type: array
+                  description: Datos de los prestadores
+                  items:
+                    type: object
+                    properties:
+                      identifier:
+                        type: array
+                        description: "Identifica los tipos y números de identificación y codigo de sucursal de los prestadores. \n Para las llaves se deben usar las parametricas de llaves 'Practitioner'. \n Para los valores en la llave 'TIPO_IDENTIFICACION' responde el codigo legal de la parametrica de BH 'TipoIdentificacion'"
+                        example:
+                        - type: TIPO_IDENTIFICACION
+                          value: CC
+                        - type: NUMERO_IDENTIFICACION
+                          value: '123456'
+                        - type: SUCURSAL
+                          value: '1234'
+                        items:
+                          required:
+                          - type
+                          - value
+                          type: object
+                          properties:
+                            type:
+                              maxLength: 200
+                              type: string
+                              description: Elemento que define el valor
+                            value:
+                              maxLength: 60
+                              type: string
+                              description: El valor del identificador
+                          description: Objeto identificador de una entidad
+                      role:
+                        type: string
+                        description: Rol del prestador en la atencion, como minimo siempre debe estar el rol PRACTICANTE
+                        example: REMITENTE
+                        enum:
+                        - REMITENTE
+                        - PRACTICANTE
+                    description: Prestadores remitentes y practicantes
+                date:
+                  type: string
+                  description: Fecha de la cual se va a consultar el estado habilitado del usuario, si se desea
+                  format: date-time
+              required:
+              - coverage
+              - patient
+              - procedure
+      responses:
+        '200':
+          description: Respuesta de la operación
+          content:
+            application/json:
+              schema: {}
